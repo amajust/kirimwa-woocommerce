@@ -96,13 +96,13 @@ class Client {
 		);
 
 		if ( '' === $this->api_key ) {
-			$result['message'] = __( 'API key KirimWA belum diisi.', 'kirimwa-woocommerce' );
+			$result['message'] = __( 'API key KirimWA belum diisi.', 'kirimwa-chat-order-notifications' );
 			return $result;
 		}
 
 		$normalized = self::normalize_phone( $phone );
 		if ( '' === $normalized ) {
-			$result['message'] = __( 'Nomor telepon tidak valid.', 'kirimwa-woocommerce' );
+			$result['message'] = __( 'Nomor telepon tidak valid.', 'kirimwa-chat-order-notifications' );
 			return $result;
 		}
 
@@ -140,7 +140,7 @@ class Client {
 		} elseif ( ! $result['ok'] ) {
 			$result['message'] = sprintf(
 				/* translators: %d: HTTP status code returned by the API. */
-				__( 'Permintaan gagal (HTTP %d).', 'kirimwa-woocommerce' ),
+				__( 'Permintaan gagal (HTTP %d).', 'kirimwa-chat-order-notifications' ),
 				$code
 			);
 		}

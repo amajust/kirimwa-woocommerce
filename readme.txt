@@ -1,64 +1,64 @@
 === KirimWA — Chat Order Notifications ===
 Contributors: amajust, kirimwa
-Tags: whatsapp, woocommerce, order notifications, whatsapp api, otp
+Tags: whatsapp, woocommerce, order notifications, otp, notification
 Requires at least: 5.8
-Tested up to: 6.7
+Tested up to: 7.1
 Requires PHP: 7.4
 Stable tag: 0.1.0
 License: MIT
 License URI: https://opensource.org/licenses/MIT
 
-Kirim notifikasi pesanan WooCommerce otomatis ke WhatsApp pembeli lewat REST API KirimWA.
+Send automated order status notifications to your customers through the KirimWA REST API.
 
 == Description ==
 
-KirimWA menghubungkan toko WooCommerce Anda ke WhatsApp sehingga pembeli otomatis menerima kabar status pesanan — dikirim dari nomor WhatsApp Anda sendiri lewat scan QR, tanpa biaya per pesan.
+KirimWA connects your WooCommerce store to your own WhatsApp number (linked by QR scan) and automatically notifies customers when an order changes status, with no per-message fees.
 
-**Fitur**
+**Features**
 
-* Kirim notifikasi saat pesanan masuk status tertentu (Diproses, Selesai, Ditahan, Dibatalkan, dan lainnya).
-* Template pesan dengan placeholder: `{name}`, `{order_id}`, `{total}`, `{status}`, `{items}`, dan lainnya.
-* Anti-duplikat: satu notifikasi per status per pesanan, agar kuota tidak terpakai dua kali.
-* Format nomor otomatis: `08…`, `8…`, `+62…` dikonversi ke format `62…`.
-* Catatan pesanan (order note) otomatis setiap kali pengiriman berhasil atau gagal.
-* Halaman "Kirim pesan tes" untuk memastikan konfigurasi API key sudah benar.
-* Kompatibel dengan WooCommerce HPOS (High-Performance Order Storage).
+* Send a notification when an order reaches a chosen status (Processing, Completed, On hold, Cancelled, Refunded, Failed).
+* Message template with placeholders: {name}, {order_id}, {total}, {status}, {items}, and more.
+* Anti-duplicate: one notification per status per order, so your quota is not spent twice.
+* Phone formatting: 08..., 8..., +62... are converted to the 62... format automatically.
+* Automatic order notes whenever a message is sent or fails.
+* A "Send test message" button to verify the API key.
+* Compatible with WooCommerce HPOS (High-Performance Order Storage).
 
-**Yang Anda butuhkan**
+**Requirements**
 
-* Akun KirimWA gratis di https://kirimwa.cloud (1.000 pesan/bulan, tanpa kartu kredit).
-* Satu nomor WhatsApp yang ditautkan lewat scan QR di console KirimWA.
-* API key dari console KirimWA.
+* A free KirimWA account at https://kirimwa.cloud (1,000 messages per month, no credit card).
+* One WhatsApp number linked by QR scan in the KirimWA console.
+* An API key from the KirimWA console.
 
-KirimWA memakai metode WhatsApp tidak resmi (bukan WhatsApp Business API milik Meta). Layanan hanya mengirim pesan teks, dan pesan tidak dijamin sampai. Baca https://kirimwa.cloud/legal/terms.
+KirimWA uses an unofficial WhatsApp connection (not Meta's official WhatsApp Business API). The service sends text messages only, and delivery is not guaranteed. See https://kirimwa.cloud/legal/terms.
 
 == Installation ==
 
-1. Unggah folder plugin ke `/wp-content/plugins/`, atau pasang ZIP lewat **Plugins → Add New → Upload Plugin**.
-2. Aktifkan plugin melalui menu **Plugins**.
-3. Buka **WooCommerce → KirimWA WhatsApp**.
-4. Isi **API Key** (dan biarkan Base URL default), pilih status pemicu, lalu simpan.
-5. Gunakan tombol **Kirim pesan tes** untuk memverifikasi koneksi.
+1. Upload the plugin folder to /wp-content/plugins/, or install the ZIP via Plugins > Add New > Upload Plugin.
+2. Activate the plugin through the Plugins menu.
+3. Open WooCommerce > KirimWA WhatsApp.
+4. Enter your API Key (leave the default Base URL), choose the trigger statuses, and save.
+5. Use "Send test message" to verify the connection.
 
 == Frequently Asked Questions ==
 
-= Apakah ini WhatsApp Business API resmi? =
+= Is this the official WhatsApp Business API? =
 
-Bukan. KirimWA adalah gateway WhatsApp tidak resmi yang memakai scan QR. Cocok untuk notifikasi transaksional dalam jumlah wajar, tetapi tidak punya jaminan uptime maupun jaminan pesan sampai seperti WABA resmi.
+No. KirimWA is an unofficial WhatsApp gateway that connects via QR scan. It is suitable for transactional notifications at a reasonable volume, but it does not offer the uptime or delivery guarantees of the official WhatsApp Business API.
 
-= Apakah notifikasi dikirim lebih dari sekali? =
+= Will a notification be sent more than once? =
 
-Tidak. Plugin menyimpan status yang sudah dikirimi notifikasi pada meta pesanan, sehingga perubahan status berulang tidak mengirim pesan ganda.
+No. The plugin stores the statuses already notified on the order meta, so repeated status changes do not send duplicate messages.
 
-= Bagaimana cara mendapatkan API key? =
+= How do I get an API key? =
 
-Daftar gratis di https://kirimwa.cloud, tautkan nomor WhatsApp lewat scan QR di console, lalu buat API key di menu console.
+Sign up for free at https://kirimwa.cloud, link your WhatsApp number by QR scan in the console, then create an API key in the console.
 
-= Nomor apa saja yang didukung? =
+= Which phone numbers are supported? =
 
-Nomor Indonesia `08…`, `8…`, `62…`, dan `+62…` otomatis dinormalisasi. Nomor internasional juga didukung bila ditulis dengan kode negara.
+Indonesian numbers in 08..., 8..., 62..., and +62... formats are normalized automatically. International numbers are supported when written with the country code.
 
 == Changelog ==
 
 = 0.1.0 =
-* Rilis awal: notifikasi status pesanan, template placeholder, anti-duplikat, dan pengiriman pesan tes.
+* Initial release: order status notifications, template placeholders, anti-duplicate, and test message.

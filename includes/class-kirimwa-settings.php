@@ -17,7 +17,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 class Settings {
 
 	const OPTION = 'kirimwa_woocommerce_settings';
-	const PAGE   = 'kirimwa-woocommerce';
+	const PAGE   = 'kirimwa-chat-order-notifications';
 
 	/**
 	 * Hook the admin UI.
@@ -67,13 +67,13 @@ class Settings {
 	 */
 	public static function available_statuses() {
 		return array(
-			'pending'    => __( 'Menunggu pembayaran', 'kirimwa-woocommerce' ),
-			'processing' => __( 'Diproses (pembayaran diterima)', 'kirimwa-woocommerce' ),
-			'on-hold'    => __( 'Ditahan', 'kirimwa-woocommerce' ),
-			'completed'  => __( 'Selesai', 'kirimwa-woocommerce' ),
-			'cancelled'  => __( 'Dibatalkan', 'kirimwa-woocommerce' ),
-			'refunded'   => __( 'Dana dikembalikan', 'kirimwa-woocommerce' ),
-			'failed'     => __( 'Gagal', 'kirimwa-woocommerce' ),
+			'pending'    => __( 'Menunggu pembayaran', 'kirimwa-chat-order-notifications' ),
+			'processing' => __( 'Diproses (pembayaran diterima)', 'kirimwa-chat-order-notifications' ),
+			'on-hold'    => __( 'Ditahan', 'kirimwa-chat-order-notifications' ),
+			'completed'  => __( 'Selesai', 'kirimwa-chat-order-notifications' ),
+			'cancelled'  => __( 'Dibatalkan', 'kirimwa-chat-order-notifications' ),
+			'refunded'   => __( 'Dana dikembalikan', 'kirimwa-chat-order-notifications' ),
+			'failed'     => __( 'Gagal', 'kirimwa-chat-order-notifications' ),
 		);
 	}
 
@@ -83,8 +83,8 @@ class Settings {
 	public static function add_menu() {
 		add_submenu_page(
 			'woocommerce',
-			__( 'KirimWA WhatsApp', 'kirimwa-woocommerce' ),
-			__( 'KirimWA WhatsApp', 'kirimwa-woocommerce' ),
+			__( 'KirimWA WhatsApp', 'kirimwa-chat-order-notifications' ),
+			__( 'KirimWA WhatsApp', 'kirimwa-chat-order-notifications' ),
 			'manage_woocommerce',
 			self::PAGE,
 			array( __CLASS__, 'render_page' )
@@ -107,24 +107,24 @@ class Settings {
 
 		add_settings_section(
 			'kirimwa_woocommerce_main',
-			__( 'Pengaturan Notifikasi', 'kirimwa-woocommerce' ),
+			__( 'Pengaturan Notifikasi', 'kirimwa-chat-order-notifications' ),
 			array( __CLASS__, 'section_intro' ),
 			self::PAGE
 		);
 
-		add_settings_field( 'kirimwa_enabled', __( 'Status', 'kirimwa-woocommerce' ), array( __CLASS__, 'field_enabled' ), self::PAGE, 'kirimwa_woocommerce_main' );
-		add_settings_field( 'kirimwa_api_key', __( 'API Key', 'kirimwa-woocommerce' ), array( __CLASS__, 'field_api_key' ), self::PAGE, 'kirimwa_woocommerce_main' );
-		add_settings_field( 'kirimwa_base_url', __( 'Base URL API', 'kirimwa-woocommerce' ), array( __CLASS__, 'field_base_url' ), self::PAGE, 'kirimwa_woocommerce_main' );
-		add_settings_field( 'kirimwa_statuses', __( 'Kirim saat status', 'kirimwa-woocommerce' ), array( __CLASS__, 'field_statuses' ), self::PAGE, 'kirimwa_woocommerce_main' );
-		add_settings_field( 'kirimwa_template', __( 'Template pesan', 'kirimwa-woocommerce' ), array( __CLASS__, 'field_template' ), self::PAGE, 'kirimwa_woocommerce_main' );
+		add_settings_field( 'kirimwa_enabled', __( 'Status', 'kirimwa-chat-order-notifications' ), array( __CLASS__, 'field_enabled' ), self::PAGE, 'kirimwa_woocommerce_main' );
+		add_settings_field( 'kirimwa_api_key', __( 'API Key', 'kirimwa-chat-order-notifications' ), array( __CLASS__, 'field_api_key' ), self::PAGE, 'kirimwa_woocommerce_main' );
+		add_settings_field( 'kirimwa_base_url', __( 'Base URL API', 'kirimwa-chat-order-notifications' ), array( __CLASS__, 'field_base_url' ), self::PAGE, 'kirimwa_woocommerce_main' );
+		add_settings_field( 'kirimwa_statuses', __( 'Kirim saat status', 'kirimwa-chat-order-notifications' ), array( __CLASS__, 'field_statuses' ), self::PAGE, 'kirimwa_woocommerce_main' );
+		add_settings_field( 'kirimwa_template', __( 'Template pesan', 'kirimwa-chat-order-notifications' ), array( __CLASS__, 'field_template' ), self::PAGE, 'kirimwa_woocommerce_main' );
 	}
 
 	/**
 	 * Section description.
 	 */
 	public static function section_intro() {
-		echo '<p>' . esc_html__( 'Hubungkan toko WooCommerce Anda ke nomor WhatsApp lewat API KirimWA. Dapatkan API key gratis di console KirimWA.', 'kirimwa-woocommerce' ) . '</p>';
-		echo '<p><a class="button" href="https://kirimwa.cloud/api/v1/dashboard" target="_blank" rel="noopener noreferrer">' . esc_html__( 'Buka console KirimWA', 'kirimwa-woocommerce' ) . '</a> <a class="button" href="https://kirimwa.cloud/docs" target="_blank" rel="noopener noreferrer">' . esc_html__( 'Dokumentasi API', 'kirimwa-woocommerce' ) . '</a></p>';
+		echo '<p>' . esc_html__( 'Hubungkan toko WooCommerce Anda ke nomor WhatsApp lewat API KirimWA. Dapatkan API key gratis di console KirimWA.', 'kirimwa-chat-order-notifications' ) . '</p>';
+		echo '<p><a class="button" href="https://kirimwa.cloud/api/v1/dashboard" target="_blank" rel="noopener noreferrer">' . esc_html__( 'Buka console KirimWA', 'kirimwa-chat-order-notifications' ) . '</a> <a class="button" href="https://kirimwa.cloud/docs" target="_blank" rel="noopener noreferrer">' . esc_html__( 'Dokumentasi API', 'kirimwa-chat-order-notifications' ) . '</a></p>';
 	}
 
 	/**
@@ -136,7 +136,7 @@ class Settings {
 			'<label><input type="checkbox" name="%1$s[enabled]" value="1" %2$s /> %3$s</label>',
 			esc_attr( self::OPTION ),
 			checked( '1', $options['enabled'], false ),
-			esc_html__( 'Aktifkan pengiriman notifikasi WhatsApp', 'kirimwa-woocommerce' )
+			esc_html__( 'Aktifkan pengiriman notifikasi WhatsApp', 'kirimwa-chat-order-notifications' )
 		);
 	}
 
@@ -150,7 +150,7 @@ class Settings {
 			esc_attr( self::OPTION ),
 			esc_attr( $options['api_key'] )
 		);
-		echo '<p class="description">' . esc_html__( 'API key rahasia dari console KirimWA. Jangan bagikan ke siapa pun.', 'kirimwa-woocommerce' ) . '</p>';
+		echo '<p class="description">' . esc_html__( 'API key rahasia dari console KirimWA. Jangan bagikan ke siapa pun.', 'kirimwa-chat-order-notifications' ) . '</p>';
 	}
 
 	/**
@@ -163,7 +163,7 @@ class Settings {
 			esc_attr( self::OPTION ),
 			esc_attr( $options['base_url'] )
 		);
-		echo '<p class="description">' . esc_html__( 'Biarkan default kecuali Anda memakai domain KirimWA lain.', 'kirimwa-woocommerce' ) . '</p>';
+		echo '<p class="description">' . esc_html__( 'Biarkan default kecuali Anda memakai domain KirimWA lain.', 'kirimwa-chat-order-notifications' ) . '</p>';
 	}
 
 	/**
@@ -185,7 +185,7 @@ class Settings {
 			);
 		}
 		echo '</fieldset>';
-		echo '<p class="description">' . esc_html__( 'Notifikasi dikirim sekali per status per pesanan.', 'kirimwa-woocommerce' ) . '</p>';
+		echo '<p class="description">' . esc_html__( 'Notifikasi dikirim sekali per status per pesanan.', 'kirimwa-chat-order-notifications' ) . '</p>';
 	}
 
 	/**
@@ -198,7 +198,7 @@ class Settings {
 			esc_attr( self::OPTION ),
 			esc_textarea( $options['template'] )
 		);
-		echo '<p class="description">' . esc_html__( 'Placeholder: {name}, {full_name}, {order_id}, {total}, {status}, {order_date}, {site_name}, {items}', 'kirimwa-woocommerce' ) . '</p>';
+		echo '<p class="description">' . esc_html__( 'Placeholder: {name}, {full_name}, {order_id}, {total}, {status}, {order_date}, {site_name}, {items}', 'kirimwa-chat-order-notifications' ) . '</p>';
 	}
 
 	/**
@@ -242,15 +242,15 @@ class Settings {
 		if ( false !== $result ) {
 			delete_transient( 'kirimwa_woocommerce_test_result' );
 			if ( is_array( $result ) && ! empty( $result['ok'] ) ) {
-				echo '<div class="notice notice-success"><p>' . esc_html__( 'Pesan tes berhasil dikirim.', 'kirimwa-woocommerce' ) . '</p></div>';
+				echo '<div class="notice notice-success"><p>' . esc_html__( 'Pesan tes berhasil dikirim.', 'kirimwa-chat-order-notifications' ) . '</p></div>';
 			} else {
-				$msg = is_array( $result ) && isset( $result['message'] ) ? (string) $result['message'] : __( 'Pesan tes gagal dikirim.', 'kirimwa-woocommerce' );
+				$msg = is_array( $result ) && isset( $result['message'] ) ? (string) $result['message'] : __( 'Pesan tes gagal dikirim.', 'kirimwa-chat-order-notifications' );
 				echo '<div class="notice notice-error"><p>' . esc_html( $msg ) . '</p></div>';
 			}
 		}
 		?>
 		<div class="wrap">
-			<h1><?php echo esc_html__( 'KirimWA — Notifikasi WhatsApp', 'kirimwa-woocommerce' ); ?></h1>
+			<h1><?php echo esc_html__( 'KirimWA — Notifikasi WhatsApp', 'kirimwa-chat-order-notifications' ); ?></h1>
 			<form action="<?php echo esc_url( admin_url( 'options.php' ) ); ?>" method="post">
 				<?php
 				settings_fields( 'kirimwa_woocommerce' );
@@ -261,21 +261,21 @@ class Settings {
 
 			<hr />
 
-			<h2><?php echo esc_html__( 'Kirim pesan tes', 'kirimwa-woocommerce' ); ?></h2>
+			<h2><?php echo esc_html__( 'Kirim pesan tes', 'kirimwa-chat-order-notifications' ); ?></h2>
 			<form action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>" method="post">
 				<input type="hidden" name="action" value="kirimwa_woocommerce_test" />
 				<?php wp_nonce_field( 'kirimwa_woocommerce_test' ); ?>
 				<table class="form-table" role="presentation">
 					<tr>
-						<th scope="row"><label for="kirimwa-test-phone"><?php echo esc_html__( 'Nomor WhatsApp', 'kirimwa-woocommerce' ); ?></label></th>
+						<th scope="row"><label for="kirimwa-test-phone"><?php echo esc_html__( 'Nomor WhatsApp', 'kirimwa-chat-order-notifications' ); ?></label></th>
 						<td><input type="text" id="kirimwa-test-phone" class="regular-text" name="test_phone" placeholder="081234567890" /></td>
 					</tr>
 					<tr>
-						<th scope="row"><label for="kirimwa-test-message"><?php echo esc_html__( 'Pesan', 'kirimwa-woocommerce' ); ?></label></th>
-						<td><textarea id="kirimwa-test-message" class="large-text" rows="3" name="test_message"><?php echo esc_textarea( __( 'Tes notifikasi KirimWA dari WooCommerce.', 'kirimwa-woocommerce' ) ); ?></textarea></td>
+						<th scope="row"><label for="kirimwa-test-message"><?php echo esc_html__( 'Pesan', 'kirimwa-chat-order-notifications' ); ?></label></th>
+						<td><textarea id="kirimwa-test-message" class="large-text" rows="3" name="test_message"><?php echo esc_textarea( __( 'Tes notifikasi KirimWA dari WooCommerce.', 'kirimwa-chat-order-notifications' ) ); ?></textarea></td>
 					</tr>
 				</table>
-				<?php submit_button( __( 'Kirim pesan tes', 'kirimwa-woocommerce' ), 'secondary', 'submit', false ); ?>
+				<?php submit_button( __( 'Kirim pesan tes', 'kirimwa-chat-order-notifications' ), 'secondary', 'submit', false ); ?>
 			</form>
 		</div>
 		<?php
@@ -287,8 +287,8 @@ class Settings {
 	public static function handle_test_send() {
 		if ( ! current_user_can( 'manage_woocommerce' ) ) {
 			wp_die(
-				esc_html__( 'Anda tidak memiliki izin.', 'kirimwa-woocommerce' ),
-				esc_html__( 'Forbidden', 'kirimwa-woocommerce' ),
+				esc_html__( 'Anda tidak memiliki izin.', 'kirimwa-chat-order-notifications' ),
+				esc_html__( 'Forbidden', 'kirimwa-chat-order-notifications' ),
 				array( 'response' => 403 )
 			);
 		}
@@ -298,7 +298,7 @@ class Settings {
 		$phone   = isset( $_POST['test_phone'] ) ? sanitize_text_field( wp_unslash( $_POST['test_phone'] ) ) : '';
 		$message = isset( $_POST['test_message'] ) ? sanitize_textarea_field( wp_unslash( $_POST['test_message'] ) ) : '';
 		if ( '' === $message ) {
-			$message = __( 'Tes notifikasi KirimWA dari WooCommerce.', 'kirimwa-woocommerce' );
+			$message = __( 'Tes notifikasi KirimWA dari WooCommerce.', 'kirimwa-chat-order-notifications' );
 		}
 
 		$options = self::get();

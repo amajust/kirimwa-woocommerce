@@ -10,7 +10,7 @@
  * Author URI:        https://kirimwa.cloud
  * License:           MIT
  * License URI:       https://opensource.org/licenses/MIT
- * Text Domain:       kirimwa-woocommerce
+ * Text Domain:       kirimwa-chat-order-notifications
  * Domain Path:       /languages
  * WC requires at least: 6.0
  * WC tested up to:   9.5
@@ -53,14 +53,14 @@ add_action(
 add_action(
 	'plugins_loaded',
 	function () {
-		load_plugin_textdomain( 'kirimwa-woocommerce', false, dirname( plugin_basename( KIRIMWA_WC_FILE ) ) . '/languages' );
+		load_plugin_textdomain( 'kirimwa-chat-order-notifications', false, dirname( plugin_basename( KIRIMWA_WC_FILE ) ) . '/languages' );
 
 		if ( ! class_exists( 'WooCommerce' ) ) {
 			add_action(
 				'admin_notices',
 				function () {
 					echo '<div class="notice notice-error"><p>' .
-						esc_html__( 'KirimWA membutuhkan WooCommerce yang aktif. Aktifkan WooCommerce terlebih dahulu.', 'kirimwa-woocommerce' ) .
+						esc_html__( 'KirimWA membutuhkan WooCommerce yang aktif. Aktifkan WooCommerce terlebih dahulu.', 'kirimwa-chat-order-notifications' ) .
 						'</p></div>';
 				}
 			);
