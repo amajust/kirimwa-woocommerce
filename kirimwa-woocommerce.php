@@ -1,6 +1,6 @@
 <?php
 /**
- * Plugin Name:       KirimWA — WhatsApp Notifications for WooCommerce
+ * Plugin Name:       KirimWA — Chat Order Notifications
  * Plugin URI:        https://kirimwa.cloud/tutorial/wordpress-woocommerce
  * Description:       Kirim notifikasi pesanan WooCommerce otomatis ke WhatsApp pembeli lewat REST API KirimWA.
  * Version:           0.1.0

@@ -1,4 +1,4 @@
-=== KirimWA — WhatsApp Notifications for WooCommerce ===
+=== KirimWA — Chat Order Notifications ===
 Contributors: amajust, kirimwa
 Tags: whatsapp, woocommerce, order notifications, whatsapp api, otp
 Requires at least: 5.8
