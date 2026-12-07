@@ -4,7 +4,7 @@
  *
  * Run with: php tests/normalize-phone.php
  *
- * @package KirimWA_WooCommerce
+ * @package Lulgusta_Order_Status_Messages
  */
 
 define( 'ABSPATH', __DIR__ . '/' );

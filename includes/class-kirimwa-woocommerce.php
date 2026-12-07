@@ -2,7 +2,7 @@
 /**
  * WooCommerce order hooks that trigger WhatsApp notifications.
  *
- * @package KirimWA_WooCommerce
+ * @package Lulgusta_Order_Status_Messages
  */
 
 namespace KirimwaWC;
@@ -78,7 +78,7 @@ class WooCommerce {
 			$order->add_order_note(
 				sprintf(
 					/* translators: 1: phone number, 2: order status slug. */
-					__( 'KirimWA: notifikasi WhatsApp terkirim ke %1$s (status %2$s).', 'kirimwa-chat-order-notifications' ),
+					__( 'KirimWA: notifikasi WhatsApp terkirim ke %1$s (status %2$s).', 'lulgusta-order-status-messages' ),
 					$phone,
 					$status
 				)
@@ -90,7 +90,7 @@ class WooCommerce {
 		$order->add_order_note(
 			sprintf(
 				/* translators: 1: phone number, 2: error message from the API. */
-				__( 'KirimWA: gagal mengirim WhatsApp ke %1$s — %2$s', 'kirimwa-chat-order-notifications' ),
+				__( 'KirimWA: gagal mengirim WhatsApp ke %1$s — %2$s', 'lulgusta-order-status-messages' ),
 				$phone,
 				$reason
 			)

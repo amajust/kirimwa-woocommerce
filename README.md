@@ -1,4 +1,4 @@
-# KirimWA — Chat Order Notifications
+# Lulgusta Order Status Messages for WooCommerce
 
 Send automated WhatsApp order notifications to your customers using the
 [KirimWA](https://kirimwa.cloud) REST API. Built for Indonesian stores: start free
@@ -25,10 +25,10 @@ with 1,000 messages/month, no per-message fees, no Meta business verification.
 
 ## Install
 
-1. Copy this folder to `wp-content/plugins/kirimwa-chat-order-notifications/`, or zip it and use
+1. Copy this folder to `wp-content/plugins/lulgusta-order-status-messages/`, or zip it and use
    **Plugins → Add New → Upload Plugin**.
-2. Activate **KirimWA — Chat Order Notifications**.
-3. Go to **WooCommerce → KirimWA WhatsApp**, paste your API key, pick trigger
+2. Activate **Lulgusta Order Status Messages for WooCommerce**.
+3. Go to **WooCommerce → Lulgusta Messages**, paste your API key, pick trigger
    statuses, adjust the template, and save.
 4. Use **Send test message** to verify.
 

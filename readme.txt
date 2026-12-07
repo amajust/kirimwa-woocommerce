@@ -1,14 +1,14 @@
-=== KirimWA — Chat Order Notifications ===
-Contributors: amajust, kirimwa
+=== Lulgusta Order Status Messages for WooCommerce ===
+Contributors: lulgusta
 Tags: whatsapp, woocommerce, order notifications, otp, notification
 Requires at least: 5.8
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 0.1.0
+Stable tag: 0.1.1
 License: MIT
 License URI: https://opensource.org/licenses/MIT
 
-Send automated order status notifications to your customers through the KirimWA REST API.
+Send automated order status notifications to your customers through your KirimWA account.
 
 == Description ==
 
@@ -36,7 +36,7 @@ KirimWA uses an unofficial WhatsApp connection (not Meta's official WhatsApp Bus
 
 1. Upload the plugin folder to /wp-content/plugins/, or install the ZIP via Plugins > Add New > Upload Plugin.
 2. Activate the plugin through the Plugins menu.
-3. Open WooCommerce > KirimWA WhatsApp.
+3. Open WooCommerce > Lulgusta Messages.
 4. Enter your API Key (leave the default Base URL), choose the trigger statuses, and save.
 5. Use "Send test message" to verify the connection.
 
@@ -59,6 +59,10 @@ Sign up for free at https://kirimwa.cloud, link your WhatsApp number by QR scan 
 Indonesian numbers in 08..., 8..., 62..., and +62... formats are normalized automatically. International numbers are supported when written with the country code.
 
 == Changelog ==
+
+= 0.1.1 =
+* Renamed to Lulgusta Order Status Messages for WooCommerce (slug: lulgusta-order-status-messages).
+* Removed load_plugin_textdomain(); WordPress.org loads translations.
 
 = 0.1.0 =
 * Initial release: order status notifications, template placeholders, anti-duplicate, and test message.

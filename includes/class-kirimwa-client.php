@@ -2,7 +2,7 @@
 /**
  * KirimWA REST API client (uses the WordPress HTTP API).
  *
- * @package KirimWA_WooCommerce
+ * @package Lulgusta_Order_Status_Messages
  */
 
 namespace KirimwaWC;
@@ -96,13 +96,13 @@ class Client {
 		);
 
 		if ( '' === $this->api_key ) {
-			$result['message'] = __( 'API key KirimWA belum diisi.', 'kirimwa-chat-order-notifications' );
+			$result['message'] = __( 'API key KirimWA belum diisi.', 'lulgusta-order-status-messages' );
 			return $result;
 		}
 
 		$normalized = self::normalize_phone( $phone );
 		if ( '' === $normalized ) {
-			$result['message'] = __( 'Nomor telepon tidak valid.', 'kirimwa-chat-order-notifications' );
+			$result['message'] = __( 'Nomor telepon tidak valid.', 'lulgusta-order-status-messages' );
 			return $result;
 		}
 
@@ -140,7 +140,7 @@ class Client {
 		} elseif ( ! $result['ok'] ) {
 			$result['message'] = sprintf(
 				/* translators: %d: HTTP status code returned by the API. */
-				__( 'Permintaan gagal (HTTP %d).', 'kirimwa-chat-order-notifications' ),
+				__( 'Permintaan gagal (HTTP %d).', 'lulgusta-order-status-messages' ),
 				$code
 			);
 		}
